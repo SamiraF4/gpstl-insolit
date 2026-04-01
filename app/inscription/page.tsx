@@ -1,9 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { Eye, EyeOff, Mail, Lock, User, AlertCircle, CheckCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { useAuth } from '@/lib/auth'
 
 function PasswordStrength({ password }: { password: string }) {
   const checks = [
@@ -42,6 +45,12 @@ export default function InscriptionPage() {
   const [showConf,  setShowConf]  = useState(false)
   const [loading,   setLoading]   = useState(false)
   const [errors,    setErrors]    = useState<Record<string, string>>({})
+  const { login, isAuthenticated } = useAuth()
+  const router = useRouter()
+
+  useEffect(() => {
+    if (isAuthenticated) router.replace('/profil')
+  }, [isAuthenticated, router])
 
   const set = (k: string, v: string | boolean) => {
     setForm(prev => ({ ...prev, [k]: v }))
@@ -64,9 +73,10 @@ export default function InscriptionPage() {
     const errs = validate()
     if (Object.keys(errs).length) { setErrors(errs); return }
     setLoading(true)
-    await new Promise(r => setTimeout(r, 1400))
+    await new Promise(r => setTimeout(r, 1000))
     setLoading(false)
-    window.location.href = '/profil'
+    login(form.email, form.prenom, form.nom)
+    router.push('/profil')
   }
 
   const Field = ({ id, label, type = 'text', icon: Icon, value, onChange, error, placeholder, autoComplete, extra }: {
@@ -96,8 +106,8 @@ export default function InscriptionPage() {
 
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 font-black text-2xl tracking-tight">
-            <span className="text-pink text-3xl">◎</span>
+          <Link href="/" className="inline-flex items-center gap-2.5 font-black text-2xl tracking-tight">
+            <Image src="/logo.svg" alt="Insolit" width={36} height={36} />
             <span className="text-gray-900 dark:text-white">insolit</span>
           </Link>
           <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white mt-4 mb-1">

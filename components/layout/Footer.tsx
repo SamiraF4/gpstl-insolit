@@ -1,13 +1,12 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const cols = [
   {
     title: 'Produit',
     links: [
-      { label: 'Bons plans',  href: '/offres' },
-      { label: 'Activités',   href: '/offres?cat=activite' },
-      { label: 'Cadeaux',     href: '/offres?cat=cadeau' },
-      { label: 'Lieux',       href: '/#lieux' },
+      { label: 'Bons plans', href: '/offres' },
+      { label: 'Lieux',      href: '/lieux' },
     ],
   },
   {
@@ -46,8 +45,8 @@ export function Footer() {
 
           {/* Brand */}
           <div>
-            <Link href="/" className="flex items-center gap-2 font-black text-xl tracking-tight mb-3" aria-label="Insolit">
-              <span className="text-pink text-2xl" aria-hidden="true">◎</span>
+            <Link href="/" className="flex items-center gap-2.5 font-black text-xl tracking-tight mb-3" aria-label="Insolit">
+              <Image src="/logo.svg" alt="" width={28} height={28} aria-hidden="true" />
               <span className="text-white">insolit</span>
             </Link>
             <p className="text-sm text-gray-500 mb-5 leading-relaxed max-w-xs">

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X, LogOut, User } from 'lucide-react'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
@@ -59,8 +60,8 @@ export function Navbar() {
         className="max-w-6xl mx-auto px-6 h-16 flex items-center gap-6"
       >
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-black text-xl tracking-tight flex-shrink-0" aria-label="Insolit — Accueil">
-          <span className="text-pink text-2xl" aria-hidden="true">◎</span>
+        <Link href="/" className="flex items-center gap-2.5 font-black text-xl tracking-tight flex-shrink-0" aria-label="Insolit — Accueil">
+          <Image src="/logo.svg" alt="" width={32} height={32} priority aria-hidden="true" />
           <span className="text-gray-900 dark:text-white">insolit</span>
         </Link>
 
